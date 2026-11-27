@@ -2,465 +2,243 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>메이커월드로 만드는 크리스마스 소품 · 3D 기초과정</title>
-<meta name="description" content="2026 제주콘텐츠코리아랩 3D 기초과정 — 메이커월드와 Bambu Studio로 크리스마스 소품을 출력하는 수업 자료">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>메이커월드로 만드는 크리스마스 소품 · 슬라이드</title>
+<meta name="description" content="2026 제주콘텐츠코리아랩 3D 기초과정 — 메이커월드로 만드는 크리스마스 소품 수업 슬라이드">
 <meta property="og:title" content="메이커월드로 만드는 크리스마스 소품">
-<meta property="og:description" content="2026 제주콘텐츠코리아랩 · 3D 기초과정 수업 자료">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#16402f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316402f'/%3E%3Cpath d='M16 5l6 8h-3l5 7h-4l5 6H7l5-6H8l5-7h-3z' fill='%23f4ecd8'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css">
+<meta property="og:description" content="2026 제주콘텐츠코리아랩 · 3D 기초과정 수업 슬라이드">
+<meta property="og:image" content="slides/01.webp">
+<meta name="theme-color" content="#14181f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a8a'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="slides/01.webp">
+<style>
+  :root {
+    --bg: #14181f; --bar: #1c222c; --line: #2c3442; --ink: #eef1f6; --muted: #9aa5b6; --accent: #4f7cf0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+  /* 슬라이드 무대 */
+  .stage { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; touch-action: pan-y; }
+  .stage img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .zone { position: absolute; top: 0; bottom: 0; width: 34%; }
+  .zone.prev { left: 0; cursor: w-resize; }
+  .zone.next { right: 0; width: 66%; cursor: e-resize; }
+
+  /* 진행 막대 */
+  .progress { height: 3px; background: var(--line); }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+  /* 하단 조작 막대 */
+  .bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--bar);
+  }
+  .btn {
+    display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px;
+    font-weight: 700; white-space: nowrap;
+  }
+  .btn:hover { background: var(--line); }
+  .btn:disabled { opacity: .3; cursor: default; background: none; }
+  .btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .count { min-width: 64px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .count small { color: var(--muted); font-size: 1em; font-weight: 500; }
+  .title { flex: 1; min-width: 0; padding: 0 8px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .links { display: flex; gap: 6px; }
+  .links a {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .links a:hover { filter: brightness(1.12); }
+
+  /* 전체 보기 */
+  .grid {
+    position: fixed; inset: 0; z-index: 5; overflow-y: auto; padding: 20px;
+    background: rgba(14, 17, 23, .97);
+  }
+  .grid[hidden] { display: none; }
+  .grid header { display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 0 auto 14px; }
+  .grid h2 { margin: 0; font-size: 18px; }
+  .grid ol {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px;
+    max-width: 1400px; margin: 0 auto; padding: 0; list-style: none;
+  }
+  .grid li button { display: block; width: 100%; padding: 0; text-align: left; border-radius: 8px; }
+  .grid li img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 2px solid transparent; background: #fff; }
+  .grid li button[aria-current] img { border-color: var(--accent); }
+  .grid li span { display: block; padding: 6px 2px 0; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    .title { display: none; }
+    .btn { min-width: 40px; padding: 0 6px; }
+    .count { min-width: 54px; }
+    .bar { justify-content: space-between; gap: 2px; padding-inline: 6px; }
+    .links { flex: 1; justify-content: center; min-width: 0; overflow-x: auto; }
+    .links a { height: 34px; padding: 0 11px; font-size: 13px; }
+    .grid { padding: 12px; }
+    .grid ol { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+  @media (max-height: 480px) {
+    .bar { padding-top: 2px; padding-bottom: 2px; }
+    .btn { height: 38px; }
+  }
+  :fullscreen .bar, :fullscreen .progress { display: none; }
+  :fullscreen body, body:fullscreen { background: #000; }
+  @media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
 </head>
 <body>
 
-<header class="topbar" id="top">
-  <a class="brand" href="#top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l7 9h-3.500l6 8h-4.500l6 7H5l6-7H6.500l6-8H9z"/></svg>
-    <span>크리스마스 소품 만들기</span>
-  </a>
-  <nav class="nav" aria-label="목차">
-    <a href="#intro">강사 소개</a>
-    <a href="#ready">준비</a>
-    <a href="#basics">3D프린팅 기초</a>
-    <a href="#printers">실습 프린터</a>
-    <a href="#studio">Bambu Studio</a>
-    <a href="#ams">멀티컬러 실습</a>
-    <a href="#tips">출력 팁</a>
-  </nav>
-</header>
-
-<main>
-
-<!-- ───────── 표지 ───────── -->
-<section class="hero">
-  <div class="hero-inner">
-    <p class="eyebrow">2026 제주콘텐츠코리아랩 · 3D 기초과정</p>
-    <h1>메이커월드로 만드는<br><em>크리스마스 소품</em></h1>
-    <p class="hero-sub">무료 3D 모델을 고르고, Bambu Studio로 슬라이싱해서, 3D프린터로 직접 출력해 봅니다.</p>
-    <p class="teacher"><span>교육강사</span> 이현숙</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#ready">수업 준비하기</a>
-      <a class="btn btn-ghost" href="https://makerworld.com" target="_blank" rel="noopener">MakerWorld 열기 ↗</a>
-    </div>
-  </div>
-  <ol class="hero-flow" aria-label="오늘의 흐름">
-    <li><b>1</b>3D모델 준비</li>
-    <li><b>2</b>슬라이싱</li>
-    <li><b>3</b>출력</li>
-    <li><b>4</b>마무리</li>
-  </ol>
-</section>
-
-<!-- ───────── 강사 소개 ───────── -->
-<section class="section" id="intro">
-  <div class="wrap">
-    <p class="kicker">01 · 강사 소개</p>
-    <h2>강사 소개 · 이현숙</h2>
-
-    <div class="split">
-      <ol class="timeline">
-        <li>
-          <time>2021/07 ~</time>
-          <h3>제주SW강사협동조합</h3>
-          <p>교육강사</p>
-        </li>
-        <li>
-          <time>2022/10 ~</time>
-          <h3>제주평생교육 장학진흥원</h3>
-          <p>3D프린터운용기능사 외 메이커스페이스 교육강사</p>
-        </li>
-        <li>
-          <time>2023/09 ~</time>
-          <h3>제주콘텐츠코리아랩 JEMI아카데미</h3>
-          <p>교육강사 · 3D모델링 &amp; 3D프린팅</p>
-        </li>
-      </ol>
-      <div class="photo-grid">
-        <img src="images/s02_1.jpg" alt="교육 현장 사진 1" loading="lazy" decoding="async">
-        <img src="images/s02_2.jpg" alt="교육 현장 사진 2" loading="lazy" decoding="async">
-        <img src="images/s02_3.jpg" alt="교육 현장 사진 3" loading="lazy" decoding="async">
-        <img src="images/s02_4.jpg" alt="교육 현장 사진 4" loading="lazy" decoding="async">
-        <img src="images/s02_5.jpg" alt="교육 현장 사진 5" loading="lazy" decoding="async">
-        <img src="images/s02_6.jpg" alt="교육 현장 사진 6" loading="lazy" decoding="async">
-      </div>
-    </div>
-
-    <h3 class="sub">메이커 교육 작품</h3>
-    <div class="gallery cap">
-      <figure><img src="images/s03_1.jpg" alt="코딩로봇" loading="lazy" decoding="async"><figcaption>코딩로봇</figcaption></figure>
-      <figure><img src="images/s03_2.jpg" alt="아두이노 RC카" loading="lazy" decoding="async"><figcaption>아두이노 RC카</figcaption></figure>
-      <figure><img src="images/s03_3.jpg" alt="아두이노 로봇팔" loading="lazy" decoding="async"><figcaption>아두이노 로봇팔</figcaption></figure>
-      <figure><img src="images/s03_4.jpg" alt="아크릴 드럼" loading="lazy" decoding="async"><figcaption>아크릴 드럼</figcaption></figure>
-      <figure><img src="images/s03_5.jpg" alt="MDF 스마트홈" loading="lazy" decoding="async"><figcaption>MDF 스마트홈</figcaption></figure>
-      <figure><img src="images/s03_6.jpg" alt="아크릴 키체인" loading="lazy" decoding="async"><figcaption>아크릴 키체인</figcaption></figure>
-      <figure><img src="images/s03_7.jpg" alt="스마트홈" loading="lazy" decoding="async"><figcaption>스마트홈</figcaption></figure>
-      <figure><img src="images/s03_8.jpg" alt="아두이노 피아노" loading="lazy" decoding="async"><figcaption>아두이노 피아노</figcaption></figure>
-      <figure><img src="images/s03_ole.jpg" alt="스마트 무드등" loading="lazy" decoding="async"><figcaption>스마트 무드등</figcaption></figure>
-      <figure><img src="images/s03_9.jpg" alt="아두이노 뮤직박스" loading="lazy" decoding="async"><figcaption>아두이노 뮤직박스</figcaption></figure>
-      <figure><img src="images/s03_10.jpg" alt="라인트레이서" loading="lazy" decoding="async"><figcaption>라인트레이서</figcaption></figure>
-      <figure><img src="images/s03_11.jpg" alt="기념품 제작" loading="lazy" decoding="async"><figcaption>기념품 제작</figcaption></figure>
-    </div>
-
-    <h3 class="sub">3D모델링 · 출력 작업</h3>
-    <p class="lead">일상소품, 피규어 3D모델링, 출력 및 도색, 3D모델링 튜토리얼 영상 제작</p>
-    <div class="gallery">
-      <figure><img src="images/s05_1.jpg" alt="피규어 모델링 1" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_2.jpg" alt="피규어 모델링 2" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_3.jpg" alt="감귤 바구니 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_4.jpg" alt="펭귄 캐릭터 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_5.jpg" alt="로봇 캐릭터 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_6.jpg" alt="가면 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_7.jpg" alt="인물 캐릭터 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_8.jpg" alt="도형 맞추기 상자" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_9.jpg" alt="정리함 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_10.jpg" alt="하트 상자 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_11.jpg" alt="모자 모델링" loading="lazy" decoding="async"></figure>
-      <figure><img src="images/s05_12.jpg" alt="기타 모델링" loading="lazy" decoding="async"></figure>
-    </div>
-
-    <h3 class="sub">드론 촬영 건물의 3D 출력</h3>
-    <p class="lead">드론 촬영 건물 형상의 3D모델 출력을 위한 후처리 &amp; 텍스처 작업</p>
-    <div class="pair">
-      <figure><img src="images/s06_1.jpg" alt="사찰 3D 스캔 편집 화면" loading="lazy" decoding="async"><figcaption>사찰 편집본</figcaption></figure>
-      <figure><img src="images/s06_2.jpg" alt="첨성대 3D 스캔 편집 화면" loading="lazy" decoding="async"><figcaption>첨성대 편집본</figcaption></figure>
-    </div>
-
-    <h3 class="sub">지역업체 협력</h3>
-    <p class="lead">지역업체 협력 캐릭터 굿즈 3D모델 및 출력 교육/상담</p>
-    <div class="gallery tall">
-      <figure><img src="images/s07_4.png" alt="캐릭터 원화" loading="lazy" decoding="async"><figcaption>캐릭터 원화</figcaption></figure>
-      <figure><img src="images/s07_1.png" alt="캐릭터 3D 모델 1" loading="lazy" decoding="async"><figcaption>3D 모델</figcaption></figure>
-      <figure><img src="images/s07_2.png" alt="캐릭터 3D 모델 2" loading="lazy" decoding="async"><figcaption>3D 모델</figcaption></figure>
-      <figure><img src="images/s07_3.jpg" alt="캐릭터 출력물" loading="lazy" decoding="async"><figcaption>출력 · 도색</figcaption></figure>
-      <figure><img src="images/s04_1.jpg" alt="상상고래 협력 기어 장치" loading="lazy" decoding="async"><figcaption>지역업체 협력 (상상고래)</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 준비 ───────── -->
-<section class="section alt" id="ready">
-  <div class="wrap">
-    <p class="kicker">02 · 준비</p>
-    <h2>계정과 프로그램</h2>
-    <div class="cards two">
-      <article class="card link-card">
-        <h3>Bambu Studio 설치</h3>
-        <p>슬라이싱하고 프린터로 보내는 프로그램</p>
-        <a class="btn btn-primary" href="https://bambulab.com/ko/download/studio" target="_blank" rel="noopener">bambulab.com → 다운로드 ↗</a>
-      </article>
-      <article class="card link-card">
-        <h3>Bambu Lab 계정</h3>
-        <p>메이커월드와 Bambu Studio에 같은 계정으로 로그인합니다. 로그인하지 않아도 슬라이싱은 가능합니다.</p>
-        <a class="btn btn-primary" href="https://makerworld.com" target="_blank" rel="noopener">makerworld.com ↗</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 3D프린팅 기초 ───────── -->
-<section class="section" id="basics">
-  <div class="wrap">
-    <p class="kicker">03 · 3D프린팅 기초</p>
-    <h2>3D프린터란?</h2>
-    <p class="lead big">컴퓨터로 만든 3D 모델을, 재료를 <mark>한 층씩 쌓아 올려</mark> 실제 물건으로 만드는 기계</p>
-    <div class="cards three">
-      <article class="card">
-        <h3>쌓아서 만든다 (적층 제조)</h3>
-        <p>깎아 내는 방식과 달리 필요한 곳에만 재료를 쌓아, 복잡한 모양도 한 번에 ‘적층해서’ 제작 가능</p>
-      </article>
-      <article class="card">
-        <h3>우리가 쓰는 방식 · FDM</h3>
-        <p>플라스틱 실(필라멘트)을 노즐에서 녹여, 치약을 짜듯 한 층씩 쌓음</p>
-      </article>
-      <article class="card">
-        <h3>주로 만드는 것들</h3>
-        <p>피규어 · 열쇠고리 · 교구 · 시제품처럼 세상에 하나뿐인 물건을 소량으로 생산</p>
-      </article>
-    </div>
-    <ol class="flow">
-      <li>필라멘트 녹이기</li>
-      <li>노즐로 짜내기</li>
-      <li>한 층씩 쌓기</li>
-      <li>식혀서 굳히기</li>
-    </ol>
-
-    <h2 class="gap">3D프린팅 과정</h2>
-    <div class="steps-row">
-      <ol class="steps four">
-        <li><b>1</b><h3>3D모델 준비</h3><p>메이커월드에서 받거나 3D모델링 해서 만든다</p></li>
-        <li><b>2</b><h3>슬라이싱</h3><p>Bambu Studio에서 층으로 썰고 시간과 재료를 확인한다</p></li>
-        <li><b>3</b><h3>출력</h3><p>P2S로 보내고 첫 층을 지켜본다</p></li>
-        <li><b>4</b><h3>마무리</h3><p>떼어 내고 다듬어 수업 자료로 쓴다</p></li>
-      </ol>
-      <img class="slice-img" src="images/s11_1.png" alt="층으로 썰린 고양이 모델" loading="lazy" decoding="async">
-    </div>
-
-    <h2 class="gap">3D 슬라이서란?</h2>
-    <div class="split media-right">
-      <div>
-        <p class="lead">3D 모델(.STL · .OBJ · .3MF)을 수백~수천 개의 2D 레이어로 얇게 자르고(Slice), 노즐 이동 경로 · 압출량 · 속도 · 온도를 담은 <strong>G-Code(적층 제어 코드)</strong>로 변환하는 프로그램입니다.</p>
-      </div>
-      <figure class="shot"><img src="images/s10_1.jpg" alt="3D 프린팅과 슬라이싱 작업 흐름 그림" loading="lazy" decoding="async"></figure>
-    </div>
-    <ol class="flow">
-      <li>3D 모델링(Blender)</li>
-      <li>STL 변환</li>
-      <li>슬라이싱(G-code)</li>
-      <li>3D 프린터 출력</li>
-      <li>피규어 후가공</li>
-    </ol>
-
-    <h2 class="gap">3D 슬라이서의 역할</h2>
-    <div class="cards three">
-      <article class="card"><h3>레이어 분할</h3><p>0.08~0.28mm 단위의 수평 단면으로 잘라 정밀 적층 경로 계산</p></article>
-      <article class="card"><h3>서포터 자동 생성</h3><p>귀 · 팔 · 턱 등 공중에 뜬 오버행이 흘러내리지 않게 지지대 형성</p></article>
-      <article class="card"><h3>프린팅 파라미터 제어</h3><p>노즐 200~230℃ · 베드 50~65℃ · 인필 · 속도를 장비에 맞게 최적화</p></article>
-      <article class="card"><h3>멀티컬러 &amp; 다중 소재</h3><p>AMS 등과 연동해 캐릭터 파츠별 색 배분과 전환 타워 제어</p></article>
-      <article class="card"><h3>모델 분할 &amp; 커넥터</h3><p>크기 제한 · 방향 최적화를 위해 자르고, 조립용 핀(Dowel) 자동 생성</p></article>
-      <article class="card"><h3>원격 모니터링 &amp; AI 감지</h3><p>카메라로 실시간 확인, 스파게티 · 안착 불량 시 자동 일시 정지</p></article>
-    </div>
-
-    <h2 class="gap">필라멘트 재료 선택 시 주의사항</h2>
-    <p class="lead">주로 출력은 PLA / 사용 목적과 프린터 지원 재료를 확인 후 출력 (프린터 관리 기관에 문의 필수)</p>
-    <div class="cards four filament">
-      <article class="card pick">
-        <header><h3>PLA</h3><span>난이도 쉬움 · 첫 재료로 추천</span></header>
-        <p class="use">피규어·장식 소품</p>
-        <h4>주의할 점</h4>
-        <ul><li>열에 약함: 뜨거운 물·차량 내부 주의</li><li>충격에 깨질 수 있음</li></ul>
-      </article>
-      <article class="card">
-        <header><h3>ABS</h3><span>난이도 어려움</span></header>
-        <p class="use">열과 충격에 강한 부품</p>
-        <h4>주의할 점</h4>
-        <ul><li>수축·바닥 들뜸 주의</li><li>밀폐형 프린터 권장</li><li>유해 가스 발생: 환기 필수</li></ul>
-      </article>
-      <article class="card">
-        <header><h3>TPU</h3><span>난이도 어려움</span></header>
-        <p class="use">말랑한 소품·완충 부품</p>
-        <h4>주의할 점</h4>
-        <ul><li>저속 출력 권장</li><li>습기에 민감: 건조 필요</li><li>자동 공급 장치 호환 확인</li></ul>
-      </article>
-      <article class="card">
-        <header><h3>PETG</h3><span>난이도 보통</span></header>
-        <p class="use">생활용품·기능성 부품</p>
-        <h4>주의할 점</h4>
-        <ul><li>습기·거미줄 현상 주의</li><li>출력판에 강하게 붙음</li><li>권장 플레이트 확인</li></ul>
-      </article>
-    </div>
-    <p class="note"><strong>공통 확인</strong> 재료별 프리셋 설정, 밀봉 보관, 출력 공간 환기</p>
-  </div>
-</section>
-
-<!-- ───────── 실습 프린터 ───────── -->
-<section class="section alt" id="printers">
-  <div class="wrap">
-    <p class="kicker">04 · 실습 프린터</p>
-    <h2>실습 3D 프린터</h2>
-    <div class="cards two printers">
-      <article class="card printer">
-        <div class="printer-head">
-          <img src="images/s14_1.png" alt="Bambu Lab P2S 프린터" loading="lazy" decoding="async">
-          <div>
-            <p class="maker">뱀부랩 (Bambu Lab)</p>
-            <h3>Bambu Lab P2S</h3>
-            <span class="badge">교육장 2대</span>
-            <p class="type">초고속 밀폐형 CoreXY FDM</p>
-          </div>
-        </div>
-        <ul>
-          <li>최대 500mm/s 초고속 출력 · 진동 보정</li>
-          <li>AMS 4색 멀티컬러 자동 색칠</li>
-          <li>Wi-Fi 무선 전송 · 모니터링 카메라</li>
-          <li>0.4mm 경화강 노즐 (PLA · PETG · ABS)</li>
-        </ul>
-        <dl>
-          <dt>용도</dt><dd>정밀 캐릭터 피규어 · 멀티컬러 굿즈</dd>
-          <dt>슬라이서</dt><dd><strong>Bambu Studio</strong></dd>
-        </dl>
-      </article>
-      <article class="card printer">
-        <div class="printer-head">
-          <img src="images/s14_2.png" alt="큐비콘 Style NEO-A22C 프린터" loading="lazy" decoding="async">
-          <div>
-            <p class="maker">큐비콘 (CUBICON)</p>
-            <h3>Style NEO-A22C</h3>
-            <span class="badge">교육장 3대</span>
-            <p class="type">교육용 고정밀 밀폐형 FDM</p>
-          </div>
-        </div>
-        <ul>
-          <li>오토레벨링 플러스 베드 (자동 수평)</li>
-          <li>코팅 가열 베드로 들뜸(Warping) 방지</li>
-          <li>밀폐 챔버 + 3중 클린 필터</li>
-          <li>100% 한글 UI · 교육장 표준 안정성</li>
-        </ul>
-        <dl>
-          <dt>용도</dt><dd>열쇠고리 · 무드등 · 단색 시제품</dd>
-          <dt>슬라이서</dt><dd><strong>Cubicreator</strong></dd>
-        </dl>
-      </article>
-    </div>
-
-    <h2 class="gap">두 프린터는 출력 크기와 구조가 다릅니다</h2>
-    <div class="compare">
-      <div class="sizes" aria-label="출력 크기 비교">
-        <div class="size a1"><b>A1 mini</b><span>180 mm</span></div>
-        <div class="size p2s"><b>P2S</b><span>256 mm</span></div>
-      </div>
-      <div class="table-wrap">
-        <table class="tbl">
-          <thead><tr><th>항목</th><th>A1 mini</th><th>P2S</th></tr></thead>
-          <tbody>
-            <tr><th>출력 크기</th><td>180×180×180</td><td>256×256×256</td></tr>
-            <tr><th>구조</th><td>개방형</td><td>밀폐형 (챔버)</td></tr>
-            <tr><th>기본 노즐</th><td>0.4 mm</td><td>0.4 mm</td></tr>
-            <tr><th>다색 출력</th><td>AMS lite로 최대 4색</td><td>AMS 2 Pro로 4색</td></tr>
-            <tr><th>맞는 일</th><td>열쇠고리, 이름표, 소형 샘플</td><td>큰 작품, 여러 명 분량</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── Bambu Studio ───────── -->
-<section class="section" id="studio">
-  <div class="wrap">
-    <p class="kicker">05 · Bambu Studio</p>
-    <h2>Bambu Studio 설치 &amp; 초기 설정</h2>
-    <ol class="steps grid">
-      <li><b>1</b><h3>공식 인스톨러 다운로드</h3><p><a href="https://bambulab.com/ko/download/studio" target="_blank" rel="noopener">bambulab.com/ko/download/studio</a> — Windows · macOS 최신 안정화 버전</p></li>
-      <li><b>2</b><h3>설치 &amp; 설정 마법사</h3><p>방화벽 창에서 <strong>‘개인 및 공용 네트워크 액세스 허용’</strong> 체크 → 같은 Wi-Fi의 프린터 자동 탐색</p></li>
-      <li><b>3</b><h3>지역 · 언어 설정</h3><p>지역 Asia-Pacific(Korea), 언어 한국어 — 필요 시 Bambu Lab 계정 로그인</p></li>
-      <li><b>4</b><h3>프린터 &amp; 노즐 선택</h3><p>실습실 기종 <strong>Bambu Lab P2S</strong> (또는 P1S · A1), 노즐 <strong>0.4mm</strong></p></li>
-      <li><b>5</b><h3>필라멘트 프리셋 &amp; AMS</h3><p>Bambu PLA Basic · PLA Matte · Generic PLA 활성화, AMS 1~4번 슬롯 색을 똑같이 매핑</p></li>
-      <li><b>6</b><h3>모델 임포트 &amp; 슬라이스</h3><p>STL/3MF 드래그 → 자동 배치 · 트리 서포트 · 인필 15% → <strong>[플레이트 슬라이스]</strong></p></li>
-    </ol>
-
-    <h2 class="gap">Bambu Studio 화면 구성</h2>
-    <div class="split media-left wide">
-      <figure class="shot"><img src="images/s17_1.jpg" alt="Bambu Studio 기본 화면" loading="lazy" decoding="async"></figure>
-      <dl class="deflist">
-        <dt>좌측 패널</dt><dd>프린터 / 필라멘트 / 프로세스 영역에서 권장 설정값 입력</dd>
-        <dt>중앙 3D 뷰포트</dt><dd>모델 안착 상태와 서포트 형성을 직관적으로 확인</dd>
-        <dt>콘텐츠공작소 기본값</dt><dd>Bambu Lab P2S · 0.4mm 노즐 · Textured PEI 플레이트</dd>
-      </dl>
-    </div>
-
-    <h2 class="gap">Bambu Studio 조작 5단계</h2>
-    <div class="split media-left wide">
-      <figure class="shot"><img src="images/s18_1.jpg" alt="Bambu Studio 조작 순서가 표시된 화면" loading="lazy" decoding="async"></figure>
-      <ol class="steps compact">
-        <li><b>1</b><h3>프린터 선택</h3><p>P2S · 0.4mm 노즐 · 텍스처 PEI 플레이트</p></li>
-        <li><b>2</b><h3>3D 모델 불러오기</h3><p>[추가 (Ctrl + I)] 또는 STL/3MF 드래그</p></li>
-        <li><b>3</b><h3>상세 모델 설정</h3><p>크기 · 회전 · 자동 배치 · 서포트 · 컬러</p></li>
-        <li><b>4</b><h3>층높이 설정</h3><p>0.20mm Standard / 0.12mm Fine</p></li>
-        <li><b>5</b><h3>상세 출력 설정</h3><p>품질 · 강도(인필/외벽) · 속도 · 서포트</p></li>
-      </ol>
-    </div>
-
-    <h2 class="gap">출력 필수 슬라이서 설정 6가지</h2>
-    <div class="table-wrap">
-      <table class="tbl settings">
-        <thead><tr><th>파라미터</th><th>권장 설정값</th><th>설정 이유 &amp; 주의사항</th></tr></thead>
-        <tbody>
-          <tr><th>적층 높이<small>Layer Height</small></th><td data-label="권장 설정값">0.20mm 표준<br>0.12~0.16mm 피규어 고품질</td><td data-label="이유 · 주의">낮을수록 매끄럽지만 출력 시간 1.5~2배 증가</td></tr>
-          <tr><th>외벽 두께<small>Wall Loops</small></th><td data-label="권장 설정값">2~3 루프<br>(외벽 0.8~1.2mm)</td><td data-label="이유 · 주의">너무 얇으면 후가공 때 구멍 · 비침 → 3루프 이상 추천</td></tr>
-          <tr><th>내부 채움<small>Infill</small></th><td data-label="권장 설정값">15~20%</td><td data-label="이유 · 주의">100%는 재료 · 시간 낭비, 15~20%로도 충분한 강도</td></tr>
-          <tr><th>서포터<small>Support</small></th><td data-label="권장 설정값">오버행 45° 이상<br>트리(Tree) 서포트</td><td data-label="이유 · 주의">필라멘트를 아끼고 본체 상처 없이 쉽게 제거</td></tr>
-          <tr><th>베드 안착 보조<small>Brim</small></th><td data-label="권장 설정값">바닥이 좁거나 키 큰 모델<br>바깥쪽 브림 5mm</td><td data-label="이유 · 주의">와핑(바닥 들뜸) · 넘어짐 방지</td></tr>
-          <tr><th>노즐 &amp; 베드 온도</th><td data-label="권장 설정값">PLA 노즐 210~220℃<br>베드 55~65℃</td><td data-label="이유 · 주의">낮으면 막힘 · 결합 불량, 높으면 거미줄</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 class="gap">온라인 무료 모델 바로 불러오기 <span class="thin">(MakerWorld)</span></h2>
-    <p class="lead">웹에서 따로 내려받지 않고, 뱀부 스튜디오 안에서 무료 3D 모델을 검색해 바로 출력할 수 있어요.</p>
-    <div class="pair shots">
-      <figure>
-        <img src="images/s20_1.png" alt="Bambu Studio 온라인 모델 검색 화면" loading="lazy" decoding="async">
-        <figcaption><b>1</b><span><strong>온라인 모델 검색</strong>홈 ▸ [온라인 모델] 탭 ▸ 키워드 검색(예: 피규어) ▸ [다운로드 및 열기]</span></figcaption>
-      </figure>
-      <figure>
-        <img src="images/s20_2.png" alt="빌드 플레이트에 모델이 놓인 화면" loading="lazy" decoding="async">
-        <figcaption><b>2</b><span><strong>빌드 플레이트 자동 안착</strong>설정(레이어 높이 · 외벽 · 인필)을 확인한 뒤 [플레이트 슬라이스]</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 멀티컬러 실습 ───────── -->
-<section class="section alt" id="ams">
-  <div class="wrap">
-    <p class="kicker">06 · 실습</p>
-    <h2>AMS 멀티컬러 ① 필라멘트 슬롯 지정</h2>
-    <p class="lead">슬라이서에 4색 필라멘트를 등록해서 사용할 수 있습니다. (뱀부랩 필라멘트가 아닐 경우 수동 설정) 추가로 AMS를 설치할 수 있습니다.</p>
-    <div class="slots">
-      <figure><img src="images/s21_1.png" alt="1번 슬롯 필라멘트" loading="lazy" decoding="async"><figcaption>1번 슬롯</figcaption></figure>
-      <figure><img src="images/s21_2.png" alt="2번 슬롯 필라멘트" loading="lazy" decoding="async"><figcaption>2번 슬롯</figcaption></figure>
-      <figure><img src="images/s21_3.png" alt="3번 슬롯 필라멘트" loading="lazy" decoding="async"><figcaption>3번 슬롯</figcaption></figure>
-      <figure><img src="images/s21_4.png" alt="4번 슬롯 필라멘트" loading="lazy" decoding="async"><figcaption>4번 슬롯</figcaption></figure>
-    </div>
-    <p class="note"><strong>슬라이서: Bambu Studio / OrcaSlicer</strong> AMS 1~4번 슬롯에 꽂힌 실제 필라멘트 색과 화면의 슬롯 색을 똑같이 맞춰 주세요.</p>
-
-    <h2 class="gap">AMS 멀티컬러 ② 색칠 도구 <span class="thin">(Color Painting)</span></h2>
-    <p class="lead">슬라이서 상단 도구 팔레트의 <strong>색칠(Paint)</strong> 도구를 클릭하고 부위별로 색을 지정합니다.</p>
-    <div class="cards three">
-      <article class="card"><h3>Fill (채우기)</h3><p>닫힌 면 경계를 감지해 한 번의 클릭으로 옷 · 신발 · 머리카락 영역 전체 컬러링</p></article>
-      <article class="card"><h3>Sphere / Circle</h3><p>원형 브러시로 눈동자 · 볼터치 등 미세한 디테일 영역을 직접 칠하기</p></article>
-      <article class="card"><h3>Smart Fill</h3><p>30도 이상 꺾이는 모서리 경계를 알아서 인식해 깔끔하게 색 분할</p></article>
-    </div>
-    <ol class="flow">
-      <li>색칠 완료</li>
-      <li>[플레이트 슬라이스]</li>
-      <li>미리보기로 색 전환 확인</li>
-      <li>출력 파일 .3mf / .gcode 생성</li>
-    </ol>
-  </div>
-</section>
-
-<!-- ───────── 출력 팁 ───────── -->
-<section class="section" id="tips">
-  <div class="wrap">
-    <p class="kicker">07 · 마무리</p>
-    <h2>출력 팁</h2>
-    <div class="cards three tips">
-      <article class="card tip"><h3>색 번짐 방지</h3><p>연한 색(화이트 · 피부색)에서 어두운 색(블랙 · 레드)으로 바뀔 때 플러시(Flush) 볼륨을 1.2배 이상 높이기</p></article>
-      <article class="card tip"><h3>피규어 지지력</h3><p>베이스 스탠드 인필을 25% 이상으로 설정해 하단 무게중심 잡기</p></article>
-      <article class="card tip"><h3>서포터 분리</h3><p>트리 서포터 접촉면(Top Z distance)을 0.2mm로 → 출력 후 손으로 가볍게 분리</p></article>
-    </div>
-  </div>
-</section>
-
+<main class="stage" aria-live="polite">
+  <img id="slide" src="slides/01.webp" width="1920" height="1080" alt="" draggable="false">
+  <button class="zone prev" type="button" aria-label="이전 슬라이드" tabindex="-1"></button>
+  <button class="zone next" type="button" aria-label="다음 슬라이드" tabindex="-1"></button>
 </main>
 
-<footer class="outro">
-  <div class="wrap">
-    <p class="eyebrow">메이커월드로 만드는 크리스마스 소품</p>
-    <h2>감사합니다</h2>
-    <p class="next"><span>다음 시간</span> 2회차 AI 기반 3D 캐릭터 모델링 — 3D 캐릭터 조명(무드등) 제작</p>
-    <dl class="contact">
-      <dt>수업 자료</dt>
-      <dd><a href="https://bit.ly/blender3d2026" target="_blank" rel="noopener">bit.ly/blender3d2026 ↗</a></dd>
-      <dt>교육 문의</dt>
-      <dd><a href="https://open.kakao.com/o/sohXJoEi" target="_blank" rel="noopener">카톡 문의 (오픈채팅) ↗</a></dd>
-    </dl>
-    <p class="copy">2026 제주콘텐츠코리아랩 · 3D 기초과정 · 교육강사 이현숙</p>
-  </div>
-</footer>
+<div class="progress" aria-hidden="true"><i></i></div>
 
-<a class="to-top" href="#top" aria-label="맨 위로">↑</a>
+<nav class="bar" aria-label="슬라이드 조작">
+  <button class="btn" id="prev" type="button" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="count"><span id="now">1</span> <small>/ <span id="total">18</span></small></div>
+  <button class="btn" id="next" type="button" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="title" id="title"></div>
+  <div class="links" id="links"></div>
+  <button class="btn" id="openGrid" type="button" aria-label="전체 슬라이드 보기" title="전체 보기 (G)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></svg></button>
+  <button class="btn" id="full" type="button" aria-label="전체 화면" title="전체 화면 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
 
-<dialog class="lightbox" aria-label="이미지 크게 보기">
-  <img alt="">
-  <p></p>
-  <button type="button" aria-label="닫기">×</button>
-</dialog>
+<section class="grid" id="grid" hidden aria-label="전체 슬라이드">
+  <header>
+    <h2>전체 슬라이드</h2>
+    <button class="btn" id="closeGrid" type="button">닫기 ✕</button>
+  </header>
+  <ol id="thumbs"></ol>
+</section>
 
-<script src="script.js"></script>
+<script>
+const SLIDES = [
+  { t: '메이커월드로 만드는 크리스마스 소품' },
+  { t: '계정과 프로그램', links: [['Bambu Studio 다운로드', 'https://bambulab.com/ko/download/studio'], ['MakerWorld', 'https://makerworld.com']] },
+  { t: '3D프린터란?' },
+  { t: '3D 슬라이서란?' },
+  { t: '3D프린팅 과정' },
+  { t: '3D슬라이서의 역할' },
+  { t: '필라멘트 재료 선택 시 주의사항' },
+  { t: '실습 3D 프린터' },
+  { t: '두 프린터는 출력 크기와 구조가 다릅니다' },
+  { t: 'Bambu Studio 설치 & 초기 설정', links: [['Bambu Studio 다운로드', 'https://bambulab.com/ko/download/studio']] },
+  { t: 'Bambu Studio 화면 구성' },
+  { t: 'Bambu Studio 조작 5단계' },
+  { t: '출력 필수 슬라이서 설정 6가지' },
+  { t: '온라인 무료 모델 바로 불러오기 (MakerWorld)', links: [['MakerWorld', 'https://makerworld.com']] },
+  { t: '실습 | AMS 멀티컬러 ① 필라멘트 슬롯 지정' },
+  { t: '실습 | AMS 멀티컬러 ② 색칠 도구 (Color Painting)' },
+  { t: '출력 팁 & 단축키' },
+  { t: '감사합니다', links: [['수업 자료', 'https://bit.ly/blender3d2026'], ['카톡 문의', 'https://open.kakao.com/o/sohXJoEi']] },
+];
+const N = SLIDES.length;
+const src = (i) => `slides/${String(i + 1).padStart(2, '0')}.webp`;
+const $ = (id) => document.getElementById(id);
+const img = $('slide'), grid = $('grid');
+let cur = 0;
+
+function show(i, push = true) {
+  cur = Math.max(0, Math.min(N - 1, i));
+  const s = SLIDES[cur];
+  img.src = src(cur);
+  img.alt = `슬라이드 ${cur + 1}: ${s.t}`;
+  $('now').textContent = cur + 1;
+  $('title').textContent = s.t;
+  $('prev').disabled = cur === 0;
+  $('next').disabled = cur === N - 1;
+  document.querySelector('.progress i').style.width = `${((cur + 1) / N) * 100}%`;
+  $('links').replaceChildren(...(s.links || []).map(([label, href]) => {
+    const a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${label} ↗`;
+    return a;
+  }));
+  document.title = `${cur + 1}/${N} · ${s.t}`;
+  if (push) history.replaceState(null, '', `#${cur + 1}`);
+  [cur + 1, cur + 2, cur - 1].forEach((k) => { if (k >= 0 && k < N) new Image().src = src(k); });
+}
+const go = (d) => show(cur + d);
+
+// 전체 보기
+$('thumbs').append(...SLIDES.map((s, i) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.innerHTML = `<img loading="lazy" width="480" height="270" alt=""><span></span>`;
+  b.firstChild.src = `slides/t${String(i + 1).padStart(2, '0')}.webp`;
+  b.lastChild.textContent = `${i + 1}. ${s.t}`;
+  b.addEventListener('click', () => { show(i); toggleGrid(false); });
+  li.append(b);
+  return li;
+}));
+function toggleGrid(open = grid.hidden) {
+  grid.hidden = !open;
+  if (!open) return;
+  grid.querySelectorAll('li button').forEach((b, i) => {
+    if (i === cur) { b.setAttribute('aria-current', 'true'); b.focus(); b.scrollIntoView({ block: 'center' }); }
+    else b.removeAttribute('aria-current');
+  });
+}
+function toggleFull() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+
+$('prev').onclick = document.querySelector('.zone.prev').onclick = () => go(-1);
+$('next').onclick = document.querySelector('.zone.next').onclick = () => go(1);
+$('openGrid').onclick = () => toggleGrid(true);
+$('closeGrid').onclick = () => toggleGrid(false);
+$('full').onclick = toggleFull;
+if (!document.documentElement.requestFullscreen) $('full').hidden = true;
+
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') return toggleGrid(false);
+  if (e.key === 'g' || e.key === 'G') return toggleGrid();
+  if (!grid.hidden) return;
+  const onButton = e.target.closest?.('button, a');
+  switch (e.key) {
+    case 'ArrowRight': case 'ArrowDown': case 'PageDown': go(1); break;
+    case 'ArrowLeft': case 'ArrowUp': case 'PageUp': go(-1); break;
+    case ' ': case 'Enter': if (onButton) return; go(e.shiftKey ? -1 : 1); break;
+    case 'Home': show(0); break;
+    case 'End': show(N - 1); break;
+    case 'f': case 'F': toggleFull(); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+
+// 좌우로 밀어서 넘기기
+let sx = null, sy = 0;
+const stage = document.querySelector('.stage');
+stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+stage.addEventListener('touchend', (e) => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  sx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { go(dx < 0 ? 1 : -1); e.preventDefault(); }
+});
+
+const fromHash = () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
+addEventListener('hashchange', fromHash);
+fromHash();
+</script>
 </body>
 </html>
